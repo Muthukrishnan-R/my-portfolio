@@ -15,6 +15,7 @@
 [![Testing](https://img.shields.io/badge/Testing-Manual_%7C_API_%7C_E2E-9d4edd?style=for-the-badge&logo=testinglibrary&logoColor=white&labelColor=1a102a)](https://muthukrishnan-portfolio.vercel.app/about)
 [![APIs](https://img.shields.io/badge/Backend-GraphQL_%2F_Hasura-e10098?style=for-the-badge&logo=graphql&logoColor=white&labelColor=1a102a)](https://muthukrishnan-portfolio.vercel.app/project)
 [![Automation](https://img.shields.io/badge/Exploring-Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white&labelColor=1a102a)](https://muthukrishnan-portfolio.vercel.app/project)
+[![Built with](https://img.shields.io/badge/Built_with-React_19_%2B_Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white&labelColor=1a102a)](https://vite.dev/)
 [![Deployed on](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white&labelColor=1a102a)](https://muthukrishnan-portfolio.vercel.app/)
 
 <br/>
@@ -41,7 +42,7 @@
 
 ## 🔍 About The Portfolio
 
-This repository hosts the source code for my personal portfolio website, built with **React.js** and styled with custom responsive **CSS3** in a sleek, dark cyberpunk purple aesthetic (`#c770f0` / `#be50f4`).
+This repository hosts the source code for my personal portfolio website, built with **React 19** and **Vite**, styled with hand-written responsive **CSS** in a dark theme with a purple accent. All site copy lives in one file (`src/data/content.js`), and the app ships with its own test suite (Vitest + Testing Library).
 
 The portfolio highlights my transition and growth from computer science graduate to a **Quality Assurance Engineer** at **Talview**, demonstrating hands-on expertise in:
 - Validating complex web application flows across candidates, interviewers, and recruiters.
@@ -156,26 +157,22 @@ flowchart LR
 ```plaintext
 my-portfolio/
 ├── public/
-│   ├── favicon.png
-│   └── index.html               # SEO metadata & OpenGraph tags
+│   ├── Muthu-Krishnan-Resume.pdf   # Resume served at /Muthu-Krishnan-Resume.pdf
+│   └── favicon.png
 ├── src/
-│   ├── Assets/
-│   │   ├── Projects/            # Domain illustrations & screenshots
-│   │   ├── Muthu WD resume.pdf  # Updated 3-page QA Resume
-│   │   └── avatar.svg
-│   ├── components/
-│   │   ├── About/               # Responsibilities, Data Workflow & Skills
-│   │   ├── Home/                # Hero section, Current Role Card, Taglines
-│   │   ├── Projects/            # Featured GraphQL Case Study & Domain Cards
-│   │   ├── Resume/              # Multi-page PDF viewer & CV download
-│   │   ├── Navbar.js
-│   │   └── Footer.js
-│   ├── App.js                   # Client-side routing with React Router
-│   └── style.css                # Custom dark theme with neon purple accents
-├── Images/                      # Readme previews and media
-├── LICENSE
-├── package.json
-└── README.md
+│   ├── assets/                     # Logo
+│   ├── components/                 # Navbar, Footer, TestRun hero, CaseStudy tabs, GitHub calendar
+│   ├── data/content.js             # ALL site text: edit this file to update the portfolio
+│   ├── pages/                      # Home, About, Projects (/project), Resume, NotFound
+│   ├── styles/global.css           # Design tokens and all styles
+│   ├── test/setup.jsx              # Test environment setup
+│   ├── App.jsx                     # Routes and per-page titles
+│   ├── App.test.jsx                # Route, navigation, tab and link tests
+│   └── main.jsx                    # Entry point
+├── index.html                      # SEO metadata & OpenGraph tags
+├── vite.config.js                  # Build + test config
+├── vercel.json                     # Vercel build settings and SPA rewrites
+└── package.json
 ```
 
 ---
@@ -183,31 +180,28 @@ my-portfolio/
 ## 💻 Getting Started Locally
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) (v16 or higher)
+- [Node.js](https://nodejs.org/) 20.19 or newer
 - [Git](https://git-scm.com/)
 
-### Installation & Run
+### Install & run
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/Muthukrishnan-R/my-portfolio.git
-
-# 2. Navigate to project root
 cd my-portfolio
-
-# 3. Install dependencies
-npm install --legacy-peer-deps
-
-# 4. Start local development server
-npm start
+npm install
+npm run dev        # http://localhost:5173
 ```
 
-Visit **`http://localhost:3000`** in your browser.
+### Other scripts
 
-### Production Build
-```bash
-npm run build
-```
+| Command | What it does |
+| :--- | :--- |
+| `npm test` | Runs the test suite once |
+| `npm run build` | Builds the production site into `dist/` |
+| `npm run preview` | Serves the production build locally |
+
+### Updating content
+Change text, skills, projects or stats in `src/data/content.js`. To replace the resume, overwrite `public/Muthu-Krishnan-Resume.pdf` with a file of the same name.
 
 ---
 
